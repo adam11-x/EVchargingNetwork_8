@@ -47,6 +47,35 @@ public class ChargingStationManager {
         chargingStations.clear();
     }
 
+    public ChargePoint createChargePoint(String chargingStationName, String chargePointID, ChargingMode chargingMode) {
+        ChargingStation chargingStation = readChargingStation(chargingStationName);
+        if (chargingStation == null) {
+            throw new IllegalArgumentException("Charging Station not found");
+        }
+        ChargePoint chargePoint = new ChargePoint(chargePointID, chargingMode);
+        chargingStation.addChargePoint(chargePoint);
+        return chargePoint;
+    }
+
+    public List<ChargePoint> readChargePoints(String chargingStationName) {
+        ChargingStation chargingStation = readChargingStation(chargingStationName);
+        if (chargingStation == null) {
+            throw new IllegalArgumentException("Charging Station not found");
+        }
+        return chargingStation.getChargePoints();
+    }
+
+    public ChargePoint readChargePoint(String chargePointID) {
+        for (ChargingStation chargingStation : chargingStations) {
+            for (ChargePoint chargePoint : chargingStation.getChargePoints()) {
+                if (chargePoint.getChargePointID().equals(chargePointID)) {
+                    return chargePoint;
+                }
+            }
+        }
+        return null;
+    }
+
     @Override
     public String toString() {
         return "ChargingStationManager{chargingStations=" + chargingStations + "}";
